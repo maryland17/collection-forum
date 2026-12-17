@@ -680,12 +680,11 @@ var fd=new FormData(f);
 if(!fd.get('First name')||!fd.get('email')||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fd.get('email'))||!document.getElementById('r-terms').checked){err.textContent="Please fill in your name and email and accept the Terms of Participation.";return;}
 var data={};fd.forEach(function(v,k){data[k]=v;});
 data['Language']="en";
-data['_subject']="New registration: Micropigmentation Collection 2027";
-data['_template']='table';
-data['_captcha']='false';
-data['_autoresponse']="Thank you for registering for the International Online Forum Micropigmentation Collection on January 23, 2027 (10:00 AM to 6:00 PM New York time). We have received your registration and will contact you by email with the next steps. If you cannot attend live, reply to this email to request the recording. Kind regards, Yuliia Khvashchak, Founder and Organizer, Micropigmentation Collection.";
+data['access_key']='e8dae9e2-9f4e-48b7-9c2e-a30929712fa6';
+data['subject']="New registration: Micropigmentation Collection 2027";
+data['from_name']='Micropigmentation Collection website';
 btn.disabled=true;
-fetch('https://formsubmit.co/ajax/info.collectionpmu@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
 .then(function(r){return r.json();})
 .then(function(j){if(j&&(j.success===true||j.success==='true')){document.getElementById('reg-fields').hidden=true;err.hidden=true;document.getElementById('reg-thanks').hidden=false;}else{throw new Error('fail');}})
 .catch(function(){err.textContent="Something went wrong. Please try again or write to info.collectionpmu@gmail.com.";btn.disabled=false;});

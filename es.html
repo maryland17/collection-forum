@@ -680,12 +680,11 @@ var fd=new FormData(f);
 if(!fd.get('First name')||!fd.get('email')||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fd.get('email'))||!document.getElementById('r-terms').checked){err.textContent="Completa tu nombre y correo y acepta los T\u00e9rminos de participaci\u00f3n.";return;}
 var data={};fd.forEach(function(v,k){data[k]=v;});
 data['Language']="es";
-data['_subject']="New registration (ES): Micropigmentation Collection 2027";
-data['_template']='table';
-data['_captcha']='false';
-data['_autoresponse']="Gracias por registrarte en el Foro Internacional en L\u00ednea Micropigmentation Collection el 23 de enero de 2027 (de 10:00 a 18:00, hora de Nueva York). Hemos recibido tu registro y te escribiremos por correo con los siguientes pasos. Si no puedes asistir en directo, responde a este correo para solicitar la grabaci\u00f3n. Saludos, Yuliia Khvashchak, fundadora y organizadora de Micropigmentation Collection.";
+data['access_key']='e8dae9e2-9f4e-48b7-9c2e-a30929712fa6';
+data['subject']="New registration (ES): Micropigmentation Collection 2027";
+data['from_name']='Micropigmentation Collection website';
 btn.disabled=true;
-fetch('https://formsubmit.co/ajax/info.collectionpmu@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
 .then(function(r){return r.json();})
 .then(function(j){if(j&&(j.success===true||j.success==='true')){document.getElementById('reg-fields').hidden=true;err.hidden=true;document.getElementById('reg-thanks').hidden=false;}else{throw new Error('fail');}})
 .catch(function(){err.textContent="Algo sali\u00f3 mal. Int\u00e9ntalo de nuevo o escribe a info.collectionpmu@gmail.com.";btn.disabled=false;});
